@@ -49,7 +49,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+    <div className="app-shell flex min-h-screen flex-col text-slate-900">
       <Header
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -88,7 +88,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white no-print">
+      <footer className="border-t border-slate-200/80 bg-white/80 no-print">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-slate-500 sm:px-6 lg:px-8">
           <p>
             SWYNEX Web Development Internship · Demonstration-only service
@@ -98,21 +98,21 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab('services')}
-              className="hover:text-slate-900 cursor-pointer"
+              className="cursor-pointer transition-colors hover:text-blue-700"
             >
               CSV Data
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('security')}
-              className="hover:text-slate-900 cursor-pointer"
+              className="cursor-pointer transition-colors hover:text-blue-700"
             >
               Security & Rules
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('evidence')}
-              className="hover:text-slate-900 cursor-pointer"
+              className="cursor-pointer transition-colors hover:text-blue-700"
             >
               Test Evidence
             </button>
