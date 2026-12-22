@@ -1,0 +1,196 @@
+:root {
+  --bg: #4b93db;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --error: #b91c1c;
+  --success: #047857;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 64px;
+}
+
+.brand {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav-links a:hover { color: var(--text); }
+
+.main-layout { padding: 2.5rem 1.25rem 4rem; }
+.kicker { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.5rem; }
+h1 { margin: 0 0 0.5rem; font-size: clamp(1.9rem, 3.2vw, 2.75rem); letter-spacing: -0.02em; }
+.subtitle { margin: 0 0 2rem; max-width: 65ch; color: var(--muted); }
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.75rem;
+}
+
+legend {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  width: 100%;
+  border-bottom: 1px solid var(--border);
+}
+
+.field { margin-bottom: 1rem; }
+label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
+.req { color: var(--error); }
+
+input, select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+}
+
+input[aria-invalid="true"], select[aria-invalid="true"] {
+  border-color: var(--error);
+  background: #fef2f2;
+}
+
+.error-text {
+  color: var(--error);
+  font-size: 0.84rem;
+  margin: 0.35rem 0 0;
+  min-height: 1.1rem;
+}
+
+.metrics-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.metric-box {
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.metric-label { display: block; font-size: 0.78rem; color: var(--muted); }
+output { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+.btn-primary {
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover { background: var(--accent-hover); }
+
+.btn-ghost {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.summary-list { margin: 1rem 0; }
+.summary-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+.summary-list dt { color: var(--muted); }
+.summary-list dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+.hint { font-size: 0.82rem; color: var(--muted); margin: 1rem 0 0; }
+.confirmation-card { margin-top: 1.5rem; border-color: #a7f3d0; background: #ecfdf5; }
+.confirmation-card h2 { margin-top: 0; color: var(--success); }
+
+.table-card { margin-top: 2rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+th { font-size: 0.8rem; color: var(--muted); font-weight: 600; }

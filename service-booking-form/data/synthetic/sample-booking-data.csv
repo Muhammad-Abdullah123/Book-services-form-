@@ -1,0 +1,8 @@
+test_id,full_name,email,phone,service_id,selected_slot,expected_result
+TC-01,Amina Tariq,amina.tariq@example.com,+92 300 555 0142,SRV-102,2026-12-28 11:00,Valid - Confirmation displayed
+TC-02,,,,, ,Invalid - Required-field errors displayed
+TC-03,Bilal Hassan,bilal-invalid-email,+92 300 555 0199,SRV-101,2026-12-28 09:30,Invalid - Email format error displayed
+TC-04,Clara O'Connor,clara.oconnor@example.com,1234,SRV-103,2026-12-28 14:00,Invalid - Phone digit length error displayed
+TC-05,David Mensah,david.mensah@example.com,+1 415 555 0188,SRV-106,Booked (Unavailable),Invalid - Unavailable slot rejected
+TC-06,<script>alert(1)</script>,test@example.com,+1 415 555 0123,SRV-101,2026-12-28 09:30,Blocked - XSS markup rejected
+TC-07,Eve' OR '1'='1; --,eve@example.com,+1 415 555 0177,SRV-104,2026-12-29 10:00,Blocked - SQL injection syntax rejected

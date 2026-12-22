@@ -1,0 +1,9 @@
+test_id,scenario,input_summary,expected_result,actual_result,status,evidence_file
+TC-01,Normal valid booking,"Amina Tariq, valid email/phone, SRV-102, open slot",Form accepted and demo confirmation displayed,Accepted; SWX reference generated and summary shown,PASS,tests/evidence/01-valid-booking.png
+TC-02,Missing required fields,"All fields left blank on submit",All five required-field errors shown and submit blocked,Five field-level alerts displayed and focus moved to Full Name,PASS,tests/evidence/02-empty-fields-error.png
+TC-03,Invalid email address,"bilal-invalid-email",Email rejected with actionable correction message,Rejected with "@" and domain guidance message,PASS,tests/evidence/03-invalid-input-error.png
+TC-04,Invalid phone number,"1234 (4 digits)",Phone rejected showing current digit count,Rejected requiring 7 to 15 digits (currently 4),PASS,tests/evidence/03-invalid-input-error.png
+TC-05,Unavailable slot selection,"SRV-106 with Booked (Unavailable)",Unavailable slot rejected and submit blocked,Rejected instructing user to choose an open slot,PASS,tests/evidence/03-invalid-input-error.png
+TC-06,XSS payload rejection,"<script>alert(1)</script> in full name",Markup rejected without execution and safe text preserved,Rejected before submission; zero script execution,PASS,tests/evidence/03-invalid-input-error.png
+TC-07,SQL injection syntax,"Eve' OR '1'='1; -- in full name",SQLi pattern rejected with safe correction message,Rejected with plain-letter instruction,PASS,tests/evidence/03-invalid-input-error.png
+TC-08,Successful submission,"Valid booking confirmed after error recovery",Demo-only confirmation receipt shown and stored locally,Confirmation screen rendered with receipt download,PASS,tests/evidence/04-successful-submission.png

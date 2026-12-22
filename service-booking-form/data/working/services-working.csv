@@ -1,0 +1,7 @@
+service_id,name,duration_min,price,available_slot
+SRV-101,UI/UX Design Review,60,85,2026-12-28 09:30
+SRV-102,Frontend Code Audit,90,120,2026-12-28 11:00
+SRV-103,Accessibility Consultation,45,70,2026-12-28 14:00
+SRV-104,Responsive Layout Fix,120,150,2026-12-29 10:00
+SRV-105,Performance Optimization,75,110,2026-12-29 15:30
+SRV-106,Security Hygiene Check,60,95,Booked (Unavailable)

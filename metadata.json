@@ -1,0 +1,6 @@
+{
+  "name": "SWYNEX Service Booking Form",
+  "description": "Responsive, accessible service booking form with strict client-side validation, input sanitization, CSV dataset workflow, automated test verification, and downloadable submission package.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
