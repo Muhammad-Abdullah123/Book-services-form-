@@ -26,7 +26,7 @@ export function Header({ activeTab, onSelectTab, savedCount }: HeaderProps) {
   };
 
   return (
-    <header className="relative z-30 border-b border-slate-200 bg-white no-print">
+    <header className="relative z-30 border-b border-slate-200/80 bg-white/85 shadow-[0_1px_12px_rgba(15,23,42,0.03)] backdrop-blur-xl no-print">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         <a
           href="#book-service"
@@ -34,14 +34,14 @@ export function Header({ activeTab, onSelectTab, savedCount }: HeaderProps) {
             e.preventDefault();
             handleSelect('booking');
           }}
-          className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+          className="shrink-0 whitespace-nowrap font-display text-lg font-bold tracking-tight text-slate-950 transition-colors hover:text-blue-700"
         >
-          SWYNEX Booking
+          SWYNEX <span className="text-blue-700">Booking</span>
         </a>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7"
+          className="hidden items-center gap-7 md:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
@@ -51,10 +51,10 @@ export function Header({ activeTab, onSelectTab, savedCount }: HeaderProps) {
                 type="button"
                 onClick={() => handleSelect(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`relative shrink-0 whitespace-nowrap py-2 text-sm font-medium transition-colors cursor-pointer ${
                   isActive
                     ? 'text-blue-700'
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
                 {item.id === 'evidence' && savedCount > 0
@@ -63,7 +63,7 @@ export function Header({ activeTab, onSelectTab, savedCount }: HeaderProps) {
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[17px] h-0.5 bg-blue-700"
+                    className="absolute inset-x-0 -bottom-[17px] h-0.5 rounded-full bg-blue-600"
                   />
                 )}
               </button>
@@ -71,11 +71,11 @@ export function Header({ activeTab, onSelectTab, savedCount }: HeaderProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex shrink-0 items-center gap-3">
           <button
             type="button"
             onClick={() => handleSelect('booking')}
-            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-800 whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden cursor-pointer items-center justify-center whitespace-nowrap rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-blue-700/15 transition-all hover:-translate-y-0.5 hover:bg-blue-800 sm:inline-flex"
           >
             Book Now
           </button>
@@ -85,7 +85,7 @@ export function Header({ activeTab, onSelectTab, savedCount }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 md:hidden cursor-pointer"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -95,7 +95,7 @@ export function Header({ activeTab, onSelectTab, savedCount }: HeaderProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-slate-200 bg-white px-4 py-3 md:hidden"
+          className="border-t border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur-xl md:hidden"
         >
           <div className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
@@ -106,7 +106,7 @@ export function Header({ activeTab, onSelectTab, savedCount }: HeaderProps) {
                   type="button"
                   onClick={() => handleSelect(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 text-left text-sm font-medium transition-colors cursor-pointer ${
+                  className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between rounded-lg px-3 text-left text-sm font-medium transition-colors ${
                     isActive
                       ? 'bg-blue-50 text-blue-700'
                       : 'text-slate-700 hover:bg-slate-50'
