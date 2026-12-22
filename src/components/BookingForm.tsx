@@ -593,7 +593,7 @@ export function BookingForm({
                       : 'Choose a service first...'}
                   </option>
                   {selectedService?.slots.map((slot) => (
-                    <option key={slot.id} value={slot.label}>
+                    <option key={slot.id} value={slot.label} disabled={!slot.available}>
                       {slot.label}
                       {!slot.available ? ' — unavailable' : ''}
                     </option>
